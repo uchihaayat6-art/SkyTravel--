@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>حجز رحلة - Sky Travel</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial;
+      background: #f4f6f9;
+    }
+
+    /* ===================== شريط التنقل ====================== */
+    nav {
+      background: #ffffff;
+      padding: 15px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: #2a5298;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #333;
+      font-size: 16px;
+      padding: 6px 10px;
+      transition: 0.3s;
+      border-radius: 6px;
+    }
+
+    nav ul li a:hover {
+      background: #2a5298;
+      color: #fff;
+    }
+
+    /* ===================== الهيدر ====================== */
+    header {
+      background: linear-gradient(90deg, #1e3c72, #1e3c72);
+      color: white;
+      padding: 25px;
+      text-align: center;
+      font-size: 26px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    /* ===================== النموذج ====================== */
+    .form-section {
+      display: flex;
+      justify-content: center;
+      margin-top: 40px;
+    }
+
+    .form {
+      background: white;
+      padding: 30px;
+      width: 350px;
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      transition: 0.3s ease;
+    }
+
+    .form:hover {
+      transform: translateY(-5px);
+    }
+
+    .form input,
+    .form select {
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      outline: none;
+      transition: border 0.3s;
+    }
+
+    .form input:focus,
+    .form select:focus {
+      border-color: #2a5298;
+    }
+
+    .form button {
+      padding: 12px;
+      border-radius: 10px;
+      background: #2a5298;
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .form button:hover {
+      background: #1e3c72;
+      transform: translateY(-3px);
+    }
+
+    /* رسالة نجاح */
+    .success-message {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 20px;
+      color: green;
+      font-weight: bold;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===================== شريط التنقل ====================== -->
+<header class="main-header">
+  <h1>Sky Travel</h1>
+  <nav>
+    <!-- ترتيب الروابط من اليمين لليسار -->
+    <a href="contact.html">تواصل معنا</a>
+    <a href="booking.html">الحجز</a>
+    <a href="index.html">الرئيسية</a>
+    <a href="services.html">خدماتنا</a>
+  </nav>
+</header>
+
+<header>حجز رحلة ✈️</header>
+
+<section class="form-section">
+  <form class="form" onsubmit="bookTrip(event)">
+    <input type="text" id="name" placeholder="الاسم الكامل" required>
+
+    <input type="email" id="email" placeholder="البريد الإلكتروني" required>
+
+    <select id="destination" required>
+      <option value="">اختر الوجهة</option>
+      <option>سوريا</option>
+      <option>الاردن</option>
+      <option>فلسطين</option>
+      <option>لبنان</option>
+    </select>
+
+    <input type="date" id="date" required>
+
+    <button type="submit">تأكيد الحجز</button>
+
+    <div class="success-message" id="successMessage">✔ تم الحجز بنجاح!</div>
+  </form>
+</section>
+
+<!-- ===================== JavaScript ====================== -->
+<script>
+  function bookTrip(event) {
+    event.preventDefault();
+
+    // عرض رسالة التأكيد
+    const msg = document.getElementById("successMessage");
+    msg.style.display = "block";
+
+    // مسح الحقول بعد الحجز
+    setTimeout(() => {
+      msg.style.display = "none";
+      event.target.reset();
+    }, 3000);
+  }
+</script>
+
+</body>
+</html>

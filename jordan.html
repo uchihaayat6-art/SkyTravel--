@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>الأردن - مناطق سياحية</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial;
+      background: #f4f6f9;
+      color: #222;
+    }
+
+    .main-header {
+      background: linear-gradient(90deg, #1e3c72, #2a5298);
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .main-header nav {
+      display: flex;
+      gap: 20px;
+      direction: rtl;
+    }
+
+    .main-header nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: background 0.3s;
+    }
+
+    .main-header nav a:hover {
+      background: rgba(255,255,255,0.15);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, #ffffff, #f0f4ff);
+    }
+
+    .hero h2 {
+      margin: 0;
+      font-size: 32px;
+      color: #1e3c72;
+    }
+
+    .hero p {
+      margin-top: 10px;
+      color: #555;
+    }
+
+    /* ======= صناديق المناطق ======= */
+    .regions {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+    }
+
+    .region-card {
+      position: relative;
+      height: 260px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+      transition: transform 0.4s ease, filter 0.4s ease;
+      cursor: pointer;
+    }
+
+    .region-card:hover {
+      transform: translateY(-10px);
+      filter: brightness(1.05);
+    }
+
+    .region-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.7);
+    }
+
+    .region-overlay {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      padding: 20px;
+      color: white;
+      background: linear-gradient(to top, rgba(0,0,0,0.75), transparent);
+    }
+
+    .region-overlay h3 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    .region-overlay p {
+      margin: 5px 0 10px;
+      font-size: 14px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      background: #1e3c72;
+      color: white;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    /* الصور */
+    .amman::before { background-image: url('../تدريب/عمان.webp'); }
+    .petra::before { background-image: url('../تدريب/بترا.jpg'); }
+    .wadirum::before { background-image: url('../تدريب/وادي رم.webp'); }
+    .aqaba::before { background-image: url('../تدريب/العقبة.jpeg'); }
+
+    @media (max-width: 900px) {
+      .regions {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* مودال */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      width: 90%;
+      max-width: 700px;
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+      animation: appear 0.4s ease;
+    }
+
+    @keyframes appear {
+      from { transform: translateY(-20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      padding: 15px 20px;
+      background: #1e3c72;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-body {
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .modal-body img {
+      width: 100%;
+      border-radius: 15px;
+      height: 260px;
+      object-fit: cover;
+    }
+
+    @media (max-width: 700px) {
+      .modal-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<header class="main-header">
+  <h1>Sky Travel</h1>
+  <nav>
+    <a href="index.html">الرئيسية</a>
+    <a href="services.html">خدماتنا</a>
+    <a href="booking.html">الحجز</a>
+    <a href="contact.html">تواصل معنا</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>الأردن - اكتشف جمال التاريخ والطبيعة</h2>
+  <p>أهم المناطق السياحية في الأردن مع أفضل خدمات شركتنا السياحية</p>
+</section>
+
+<section class="regions">
+
+  <div class="region-card amman" data-title="عمان" data-img="../تدريب/عمان.webp" data-desc="عاصمة الأردن، تجمع بين التاريخ والحداثة">
+    <div class="region-overlay">
+      <h3>عمان</h3>
+      <p>مدينة تجمع بين القديم والحديث</p>
+    </div>
+  </div>
+
+  <div class="region-card petra" data-title="البتراء" data-img="../تدريب/بترا.jpg" data-desc="المدينة الوردية من عجائب العالم">
+    <div class="region-overlay">
+      <h3>البتراء</h3>
+      <p>من أعظم المواقع التاريخية</p>
+    </div>
+  </div>
+
+  <div class="region-card wadirum" data-title="وادي رم" data-img="../تدريب/وادي رم.webp" data-desc="صحراء مذهلة وتجربة بدوية رائعة">
+    <div class="region-overlay">
+      <h3>وادي رم</h3>
+      <p>رحلات سفاري ومغامرات</p>
+    </div>
+  </div>
+
+  <div class="region-card aqaba" data-title="العقبة" data-img="../تدريب/العقبة.jpeg" data-desc="مدينة ساحلية على البحر الأحمر">
+    <div class="region-overlay">
+      <h3>العقبة</h3>
+      <p>غوص وجولات بحرية</p>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- مودال -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 id="modal-title">العنوان</h3>
+      <button class="close-btn" id="closeBtn">إغلاق</button>
+    </div>
+
+    <div class="modal-body">
+      <img id="modal-img" src="" alt="">
+      <div>
+        <p id="modal-desc"></p>
+
+        <h4>الخدمات التي نقدمها:</h4>
+        <ul id="modal-services"></ul>
+
+        <a href="booking.html" class="btn">احجز الآن</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const cards = document.querySelectorAll('.region-card');
+  const modal = document.getElementById('modal');
+  const modalTitle = document.getElementById('modal-title');
+  const modalImg = document.getElementById('modal-img');
+  const modalDesc = document.getElementById('modal-desc');
+  const modalServices = document.getElementById('modal-services');
+  const closeBtn = document.getElementById('closeBtn');
+
+  const servicesData = {
+    "عمان": ["جولات سياحية", "حجز فنادق", "زيارة جبل القلعة", "برامج عائلية"],
+    "البتراء": ["مرشد سياحي", "نقل VIP", "فنادق قريبة", "جولة تصوير"],
+    "وادي رم": ["سفاري", "تخييم", "مشاهدة النجوم", "جولات تصوير"],
+    "العقبة": ["غوص", "منتجعات", "جولات بحرية", "نقل للمطار"]
+  };
+
+  cards.forEach(card => {
+    card.addEventListener('click', () => {
+      const title = card.dataset.title;
+      modalTitle.innerText = title;
+      modalImg.src = card.dataset.img;
+      modalDesc.innerText = card.dataset.desc;
+
+      modalServices.innerHTML = "";
+      servicesData[title].forEach(s => {
+        let li = document.createElement('li');
+        li.innerText = s;
+        modalServices.appendChild(li);
+      });
+
+      modal.classList.add('active');
+    });
+  });
+
+  closeBtn.addEventListener('click', () => modal.classList.remove('active'));
+  modal.addEventListener('click', e => {
+    if (e.target === modal) modal.classList.remove('active');
+  });
+</script>
+
+</body>
+</html>

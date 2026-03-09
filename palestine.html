@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>فلسطين - مناطق سياحية</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial;
+      background: #f4f6f9;
+      color: #222;
+    }
+
+    .main-header {
+      background: linear-gradient(90deg, #1e3c72, #2a5298);
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .main-header nav {
+      display: flex;
+      gap: 20px;
+      direction: rtl;
+    }
+
+    .main-header nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: background 0.3s;
+    }
+
+    .main-header nav a:hover {
+      background: rgba(255,255,255,0.15);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, #ffffff, #f0f4ff);
+    }
+
+    .hero h2 {
+      margin: 0;
+      font-size: 32px;
+      color: #1e3c72;
+    }
+
+    .hero p {
+      margin-top: 10px;
+      color: #555;
+    }
+
+    /* ======= صناديق المناطق ======= */
+    .regions {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+    }
+
+    .region-card {
+      position: relative;
+      height: 260px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+      transition: transform 0.4s ease, filter 0.4s ease;
+      cursor: pointer;
+    }
+
+    .region-card:hover {
+      transform: translateY(-10px);
+      filter: brightness(1.05);
+    }
+
+    .region-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.7);
+    }
+
+    .region-overlay {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      padding: 20px;
+      color: white;
+      background: linear-gradient(to top, rgba(0,0,0,0.75), transparent);
+    }
+
+    .region-overlay h3 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    .region-overlay p {
+      margin: 5px 0 10px;
+      font-size: 14px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      background: #1e3c72;
+      color: white;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    /* صور خلفية لكل منطقة */
+    .jerusalem::before {
+      background-image: url('..//تدريب/القدس.jpg');
+    }
+    .bethlehem::before {
+      background-image: url('..//تدريب/بيت\ لحم.jpg');
+    }
+    .deadsea::before {
+      background-image: url('..//تدريب/البحر\ الميت.webp');
+    }
+    .gaza::before {
+      background-image: url('..//تدريب/غزة.jpg');
+    }
+
+    @media (max-width: 900px) {
+      .regions {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ======= مودال الإعلان ======= */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      width: 90%;
+      max-width: 700px;
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+      animation: appear 0.4s ease;
+    }
+
+    @keyframes appear {
+      from { transform: translateY(-20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      padding: 15px 20px;
+      background: #1e3c72;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .close-btn {
+      background: #f44336;
+      border: none;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .modal-body {
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .modal-body img {
+      width: 100%;
+      border-radius: 15px;
+      height: 260px;
+      object-fit: cover;
+    }
+
+    .modal-text ul {
+      margin: 10px 0 20px;
+      padding-right: 18px;
+    }
+
+    .modal-text ul li {
+      margin-bottom: 8px;
+    }
+
+    @media (max-width: 700px) {
+      .modal-body {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="main-header">
+  <h1>Sky Travel</h1>
+  <nav>
+    <a href="contact.html">تواصل معنا</a>
+    <a href="booking.html">الحجز</a>
+    <a href="index.html">الرئيسية</a>
+    <a href="services.html">خدماتنا</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>فلسطين - اكتشف جمال التاريخ والهوية</h2>
+  <p>أهم المناطق السياحية في فلسطين مع أفضل برامجنا السياحية</p>
+</section>
+
+<section class="regions">
+
+  <div class="region-card jerusalem" data-title="القدس"
+    data-img="..//تدريب/القدس.jpg"
+    data-desc="مدينة مقدسة ذات تاريخ عريق، تجمع بين الديانات والحضارات">
+    <div class="region-overlay">
+      <h3>القدس</h3>
+      <p>مدينة السلام والقداسة</p>
+    </div>
+  </div>
+
+  <div class="region-card bethlehem" data-title="بيت لحم"
+    data-img="..//تدريب/بيت\ لحم.jpg"
+    data-desc="مدينة الميلاد ومركز السياحة الدينية في فلسطين">
+    <div class="region-overlay">
+      <h3>بيت لحم</h3>
+      <p>مدينة الميلاد والتراث</p>
+    </div>
+  </div>
+
+  <div class="region-card deadsea" data-title="البحر الميت"
+    data-img="..//تدريب/البحر\ الميت.webp"
+    data-desc="أخفض نقطة في العالم وتجربة علاجية واستجمام فريدة">
+    <div class="region-overlay">
+      <h3>البحر الميت</h3>
+      <p>الاستشفاء الطبيعي</p>
+    </div>
+  </div>
+
+  <div class="region-card gaza" data-title="غزة"
+    data-img="..//تدريب/غزة.jpg"
+    data-desc="مدينة ساحلية بتاريخ عريق وشواطئ جميلة على البحر المتوسط">
+    <div class="region-overlay">
+      <h3>غزة</h3>
+      <p>سحر البحر والتاريخ</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- ======= مودال الإعلان ======= -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 id="modal-title"></h3>
+      <button class="close-btn" id="closeBtn">إغلاق</button>
+    </div>
+
+    <div class="modal-body">
+      <img id="modal-img">
+
+      <div class="modal-text">
+        <p id="modal-desc"></p>
+        <h4>الخدمات التي نقدمها:</h4>
+        <ul id="modal-services"></ul>
+        <a id="bookingLink" href="booking.html" class="btn">احجز الآن</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const cards = document.querySelectorAll('.region-card');
+const modal = document.getElementById('modal');
+const modalTitle = document.getElementById('modal-title');
+const modalImg = document.getElementById('modal-img');
+const modalDesc = document.getElementById('modal-desc');
+const modalServices = document.getElementById('modal-services');
+const closeBtn = document.getElementById('closeBtn');
+
+const servicesData = {
+  "القدس": [
+    "جولات دينية وتاريخية",
+    "مرشدين سياحيين معتمدين",
+    "تنظيم زيارات للأماكن المقدسة",
+    "برامج ثقافية خاصة"
+  ],
+  "بيت لحم": [
+    "جولات سياحية دينية",
+    "حجز فنادق قريبة",
+    "برامج عائلية",
+    "تنظيم زيارات لكنيسة المهد"
+  ],
+  "البحر الميت": [
+    "حجز منتجعات علاجية",
+    "جلسات سبا وطين",
+    "رحلات استجمام",
+    "نقل سياحي مريح"
+  ],
+  "غزة": [
+    "جولات بحرية",
+    "برامج ثقافية",
+    "تنظيم رحلات شاطئية",
+    "خدمات نقل سياحي"
+  ]
+};
+
+cards.forEach(card => {
+  card.addEventListener('click', () => {
+    const title = card.dataset.title;
+    modalTitle.innerText = title;
+    modalImg.src = card.dataset.img;
+    modalDesc.innerText = card.dataset.desc;
+
+    modalServices.innerHTML = "";
+    servicesData[title].forEach(service => {
+      const li = document.createElement('li');
+      li.innerText = service;
+      modalServices.appendChild(li);
+    });
+
+    modal.classList.add('active');
+  });
+});
+
+closeBtn.addEventListener('click', () => modal.classList.remove('active'));
+modal.addEventListener('click', e => {
+  if (e.target === modal) modal.classList.remove('active');
+});
+</script>
+
+</body>
+</html>
+
+
+

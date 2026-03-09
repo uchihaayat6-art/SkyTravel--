@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>الخدمات والعروض - Sky Travel</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial;
+      background: #f4f6f9;
+      color: #222;
+    }
+
+    /* ================== الهيدر ================== */
+    .main-header {
+      background: linear-gradient(90deg, #1e3c72, #2a5298);
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .main-header nav {
+      display: flex;
+      gap: 20px;
+    }
+
+    .main-header nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: background 0.3s;
+    }
+
+    .main-header nav a:hover {
+      background: rgba(255,255,255,0.20);
+    }
+
+    /* ================== إعلان متحرك ================== */
+    .banner {
+      margin: 20px auto;
+      max-width: 90%;
+      padding: 20px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .banner .text {
+      font-size: 20px;
+      font-weight: bold;
+      color: #1e3c72;
+      animation: slideText 3s linear infinite alternate;
+    }
+
+    @keyframes slideText {
+      from { transform: translateX(10px); }
+      to { transform: translateX(-10px); }
+    }
+
+    .btn {
+      padding: 10px 18px;
+      background: #1e3c72;
+      color: white;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #274a8a;
+    }
+
+    /* ================== خدمات الشركة ================== */
+    .section-title {
+      text-align: center;
+      font-size: 28px;
+      margin: 40px 0 20px;
+      color: #1e3c72;
+      font-weight: bold;
+    }
+
+    .services {
+      max-width: 1100px;
+      margin: auto;
+      padding: 0 20px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+    }
+
+    .service-card {
+      background: white;
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      transition: 0.3s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      filter: brightness(1.05);
+    }
+
+    .service-card h3 {
+      color: #1e3c72;
+    }
+
+    /* ================== العروض ================== */
+    .offers {
+      margin-top: 50px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .offer-carousel {
+      max-width: 600px;
+      margin: 20px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 18px;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    }
+
+    .offer-slide {
+      display: none;
+      animation: fade 0.6s ease;
+    }
+
+    .offer-slide.active {
+      display: block;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .offer-buttons button {
+      padding: 10px 20px;
+      margin: 10px;
+      background: #2a5298;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .offer-buttons button:hover {
+      background: #1e3c72;
+    }
+
+    /* FOOTER */
+    .main-footer {
+      margin-top: 50px;
+      text-align: center;
+      padding: 20px;
+      background: #1e3c72;
+      color: white;
+      font-weight: bold;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<header class="main-header">
+  <h1>Sky Travel</h1>
+  <nav>
+    <a href="contact.html">تواصل معنا</a>
+    <a href="booking.html">الحجز</a>
+    <a href="index.html">الرئيسية</a>
+    <a href="services.html">خدماتنا </a>
+  </nav>
+</header>
+
+<!-- اعلان متحرك -->
+<div class="banner">
+  <div class="text" id="bannerText">
+    🔥 عرض خاص اليوم: خصم 20% على رحلات الأردن لمدة 48 ساعة!
+  </div>
+  <button class="btn" id="bannerBtn">شاهد العرض</button>
+</div>
+
+<!-- خدمات الشركة -->
+<section class="services">
+  <div class="section-title">خدماتنا</div>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <h3>تنظيم رحلات سياحية</h3>
+      <p>رحلات يومية وجولات سياحية في أفضل الوجهات.</p>
+    </div>
+
+    <div class="service-card">
+      <h3>حجوزات الفنادق</h3>
+      <p>فنادق فاخرة بأسعار مناسبة وخدمات ممتازة.</p>
+    </div>
+
+    <div class="service-card">
+      <h3>رحلات خاصة</h3>
+      <p>رحلات عائلية، مدرسية وشهر عسل مع تنظيم كامل.</p>
+    </div>
+
+    <div class="service-card">
+      <h3>خدمات نقل VIP</h3>
+      <p>سيارات حديثة مع سائق خاص لجميع الرحلات.</p>
+    </div>
+  </div>
+</section>
+
+<!-- قسم العروض -->
+<section class="offers">
+  <div class="section-title">العروض المتاحة</div>
+
+  <div class="offer-carousel">
+    <div class="offer-slide active">
+      <h3>عرض الأردن</h3>
+      <p>خصم 20% على رحلات البتراء ووادي رم لمدة أسبوع.</p>
+    </div>
+
+    <div class="offer-slide">
+      <h3>عرض لبنان</h3>
+      <p>رحلة 4 أيام في بيروت + جبيل + الأرز مع فندق.</p>
+    </div>
+    <div class="offer-slide">
+      <h3>سوريا </h3>
+      <p>رحلة 7 أيام في دمشق + حلب +   الساحل السوري.</p>
+    </div>
+
+    <div class="offer-slide">
+      <h3>عرض فلسطين</h3>
+      <p>جولة تاريخية في القدس وبيت لحم مع دليل متخصص.</p>
+    </div>
+  </div>
+
+  <div class="offer-buttons">
+    <button id="prevBtn">السابق</button>
+    <button id="nextBtn">التالي</button>
+  </div>
+</section>
+
+<footer class="main-footer">
+  © 2026 Sky Travel - جميع الحقوق محفوظة | تصميم احترافي ✨
+</footer>
+
+<!-- ================== الجافا سكربت داخل الصفحة ================== -->
+<script>
+  // زر الإعلان
+  document.getElementById("bannerBtn").onclick = () => {
+    alert("🎉 انتقل الآن إلى صفحة الحجز للاستفادة من العرض!");
+    window.location.href = "booking.html";
+  };
+
+  // سلايدر العروض
+  let index = 0;
+  const slides = document.querySelectorAll(".offer-slide");
+
+  function showSlide(i) {
+    slides.forEach(s => s.classList.remove("active"));
+    slides[i].classList.add("active");
+  }
+
+  document.getElementById("nextBtn").onclick = () => {
+    index = (index + 1) % slides.length;
+    showSlide(index);
+  };
+
+  document.getElementById("prevBtn").onclick = () => {
+    index = (index - 1 + slides.length) % slides.length;
+    showSlide(index);
+  };
+</script>
+
+</body>
+</html>

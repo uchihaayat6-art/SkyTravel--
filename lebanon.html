@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>لبنان - مناطق سياحية</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial;
+      background: #f4f6f9;
+      color: #222;
+    }
+
+    .main-header {
+      background: linear-gradient(90deg, #1e3c72, #2a5298);
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .main-header nav {
+      display: flex;
+      gap: 20px;
+    }
+
+    .main-header nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 8px 14px;
+      border-radius: 8px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, #ffffff, #f0f4ff);
+    }
+
+    .hero h2 {
+      margin: 0;
+      font-size: 32px;
+      color: #1e3c72;
+    }
+
+    .regions {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+    }
+
+    .region-card {
+      position: relative;
+      height: 260px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+      cursor: pointer;
+      transition: transform 0.4s;
+    }
+
+    .region-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .region-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.7);
+    }
+
+    .region-overlay {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      padding: 20px;
+      color: rgb(232, 232, 232);
+      background: linear-gradient(to top, rgba(0,0,0,0.75), transparent);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      background: #9d9d9f;
+      color: rgb(255, 255, 255);
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    /* صور المناطق */
+    .beirut::before { background-image: url('..//تدريب/بيروت.jpg'); }
+    .byblos::before { background-image: url('..//تدريب/جبيل.jpg'); }
+    .baalbek::before { background-image: url('..//تدريب/بعلبك.webp'); }
+    .cedars::before { background-image: url('..//تدريب/ارز\ لبنان.webp'); }
+
+    /* ===== المودال ===== */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+
+    .modal.active { display: flex; }
+
+    .modal-content {
+      width: 90%;
+      max-width: 700px;
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      background: #037d56;
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .close-btn {
+      background: #f44336;
+      border: none;
+      color: white;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .modal-body img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 15px;
+    }
+
+    @media (max-width: 700px) {
+      .modal-body { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="main-header">
+  <h1>Sky Travel</h1>
+  <nav>
+    <!-- ترتيب الروابط من اليمين لليسار -->
+    <a href="contact.html">تواصل معنا</a>
+    <a href="booking.html">الحجز</a>
+    <a href="index.html">الرئيسية</a>
+    <a href="services.html">خدماتنا</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>لبنان – جمال الطبيعة والتاريخ</h2>
+  <p>أجمل المناطق السياحية في لبنان مع برامج متكاملة</p>
+</section>
+
+<section class="regions">
+
+  <div class="region-card beirut"
+       data-title="بيروت"
+       data-img="..//تدريب/بيروت.jpg"
+       data-desc="عاصمة لبنان النابضة بالحياة والثقافة">
+    <div class="region-overlay">
+      <h3>بيروت</h3>
+      <p>مدينة الحياة والثقافة</p>
+    </div>
+  </div>
+
+  <div class="region-card byblos"
+       data-title="جبيل"
+       data-img="..//تدريب/جبيل.jpg"
+       data-desc="مدينة تاريخية ساحلية من أقدم مدن العالم">
+    <div class="region-overlay">
+      <h3>جبيل</h3>
+      <p>مدينة تاريخية عريقة</p>
+    </div>
+  </div>
+
+  <div class="region-card baalbek"
+       data-title="بعلبك"
+       data-img="..//تدريب/بعلبك.webp"
+       data-desc="مدينة المعابد الرومانية والمهرجانات">
+    <div class="region-overlay">
+      <h3>بعلبك</h3>
+      <p>آثار رومانية عظيمة</p>
+    </div>
+  </div>
+
+  <div class="region-card cedars"
+       data-title="أرز لبنان"
+       data-img="..//تدريب/ارز\ لبنان.webp"
+       data-desc="غابات الأرز الخالدة والطبيعة الجبلية">
+    <div class="region-overlay">
+      <h3>أرز لبنان</h3>
+      <p>طبيعة جبلية ساحرة</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- ===== المودال ===== -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 id="modal-title"></h3>
+      <button class="close-btn" id="closeBtn">إغلاق</button>
+    </div>
+
+    <div class="modal-body">
+      <img id="modal-img">
+      <div>
+        <p id="modal-desc"></p>
+        <h4>خدماتنا السياحية:</h4>
+        <ul id="modal-services"></ul>
+        <a id="bookingLink" class="btn">احجز الآن</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const cards = document.querySelectorAll(".region-card");
+  const modal = document.getElementById("modal");
+  const modalTitle = document.getElementById("modal-title");
+  const modalImg = document.getElementById("modal-img");
+  const modalDesc = document.getElementById("modal-desc");
+  const modalServices = document.getElementById("modal-services");
+  const bookingLink = document.getElementById("bookingLink");
+  const closeBtn = document.getElementById("closeBtn");
+
+  const servicesData = {
+    "بيروت": ["جولات سياحية", "حجز فنادق", "مطاعم راقية"],
+    "جبيل": ["جولات تاريخية", "مطاعم بحرية"],
+    "بعلبك": ["جولات أثرية", "مرشد سياحي"],
+    "أرز لبنان": ["رحلات طبيعة", "تخييم وتزلج"]
+  };
+
+  cards.forEach(card => {
+    card.onclick = () => {
+      const title = card.dataset.title;
+      modalTitle.textContent = title;
+      modalImg.src = card.dataset.img;
+      modalDesc.textContent = card.dataset.desc;
+
+      modalServices.innerHTML = "";
+      servicesData[title].forEach(service => {
+        const li = document.createElement("li");
+        li.textContent = service;
+        modalServices.appendChild(li);
+      });
+
+      bookingLink.href =
+        "booking.html?country=لبنان&region=" + encodeURIComponent(title);
+
+      modal.classList.add("active");
+    };
+  });
+
+  closeBtn.onclick = () => modal.classList.remove("active");
+  modal.onclick = e => e.target === modal && modal.classList.remove("active");
+</script>
+
+</body>
+</html>
+
+

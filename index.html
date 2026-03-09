@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>Sky Travel - الصفحة الرئيسية</title>
+  <script src="js/services.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial;
+      background: #f4f6f9;
+      color: #222;
+    }
+
+    /* ======= الهيدر ======= */
+    .main-header {
+      background: linear-gradient(90deg, #1e3c72, #2a5298);
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .main-header h1 {
+      margin: 0;
+      font-size: 26px;
+      letter-spacing: 1px;
+    }
+
+    /* ترتيب الشريط من اليمين لليسار */
+    .main-header nav {
+      display: flex;
+      gap: 20px;
+      direction: rtl;
+    }
+
+    .main-header nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: background 0.3s;
+    }
+
+    .main-header nav a:hover {
+      background: rgba(255,255,255,0.15);
+    }
+
+    /* ======= الهيرو ======= */
+    .hero {
+      text-align: center;
+      padding: 60px 20px;
+      background: linear-gradient(135deg, #ffffff, #f0f4ff);
+    }
+
+    .hero h2 {
+      margin: 0;
+      font-size: 36px;
+      color: #1e3c72;
+    }
+
+    .hero p {
+      margin-top: 12px;
+      color: #555;
+      font-size: 16px;
+    }
+
+    /* ======= الصناديق ======= */
+    .countries {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+      padding: 30px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .country-card {
+      position: relative;
+      height: 260px;
+      border-radius: 20px;
+      overflow: hidden;
+      text-decoration: none;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+      transition: transform 0.4s ease, filter 0.4s ease;
+    }
+
+    .country-card:hover {
+      transform: translateY(-10px);
+      filter: brightness(1.05);
+    }
+
+    .country-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.75);
+    }
+
+    .card-overlay {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      padding: 20px;
+      color: white;
+      background: linear-gradient(to top, rgba(0,0,0,0.75), transparent);
+    }
+
+    .country-card h3 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    .country-card p {
+      margin: 5px 0 0;
+      font-size: 14px;
+    }
+
+    /* صور الخلفية لكل بلد */
+    .syria::before {
+      background-image: url('..//تدريب/syria.jpg');
+    }
+    .jordan::before {
+      background-image: url('..//تدريب/الاردن.webp');
+    }
+    .palestine::before {
+      background-image: url('..//تدريب/paleatin.jpeg');
+    }
+    .lebanon::before {
+      background-image: url('..//تدريب/lebanon.jpg');
+    }
+
+    /* ======= الفوتر ======= */
+    .main-footer {
+      text-align: center;
+      padding: 20px;
+      background: #1e3c72;
+      color: white;
+      margin-top: 40px;
+      font-size: 14px;
+    }
+
+    /* تجاوب الشاشة */
+    @media (max-width: 800px) {
+      .countries {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="main-header">
+  <h1>Sky Travel</h1>
+  <nav>
+    <!-- ترتيب الروابط من اليمين لليسار -->
+    <a href="contact.html">تواصل معنا</a>
+    <a href="booking.html">الحجز</a>
+    <a href="index.html">الرئيسية</a>
+    <a href="services.html">خدماتنا</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>اكتشف بلاد الشام مع أفضل العروض</h2>
+  <p>رحلات مميزة إلى سوريا، الأردن، فلسطين، ولبنان</p>
+</section>
+
+<section class="countries">
+  <a href="syria.html" class="country-card syria">
+    <div class="card-overlay">
+      <h3>سوريا 🇸🇾</h3>
+      <p>تاريخ عريق ومعالم لا تُنسى</p>
+    </div>
+  </a>
+
+  <a href="jordan.html" class="country-card jordan">
+    <div class="card-overlay">
+      <h3>الأردن 🇯🇴</h3>
+      <p>البتراء، وادي رم، البحر الميت</p>
+    </div>
+  </a>
+
+  <a href="palestine.html" class="country-card palestine">
+    <div class="card-overlay">
+      <h3>فلسطين 🇵🇸</h3>
+      <p>القدس، بيت لحم، يافا</p>
+    </div>
+  </a>
+
+  <a href="lebanon.html" class="country-card lebanon">
+    <div class="card-overlay">
+      <h3>لبنان 🇱🇧</h3>
+      <p>بيروت، جبيل، الأرز</p>
+    </div>
+  </a>
+  <script>
+  window.onload = function() {
+    // كودك هنا
+  }
+</script>
+
+</section>
+
+<footer class="main-footer">
+  © 2026 Sky Travel - جميع الحقوق محفوظة | تصميم احترافي ✨
+</footer>
+
+</body>
+</html>
+
+
+

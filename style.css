@@ -1,0 +1,223 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Tahoma, Arial;
+  background: #f4f6f9;
+  color: #222;
+}
+
+.main-header {
+  background: linear-gradient(90deg, #1e3c72, #2a5298);
+  color: white;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.main-header nav a {
+  color: white;
+  margin-left: 20px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.hero {
+  text-align: center;
+  padding: 50px 20px;
+}
+
+.hero h2 {
+  margin: 0;
+  font-size: 34px;
+  color: #1e3c72;
+}
+
+.hero p {
+  margin-top: 10px;
+  color: #555;
+}
+
+.countries {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  padding: 30px;
+}
+
+.country-card {
+  position: relative;
+  height: 250px;
+  border-radius: 20px;
+  overflow: hidden;
+  text-decoration: none;
+  box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.country-card:hover {
+  transform: translateY(-10px);
+  filter: brightness(1.05);
+}
+
+.country-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.75);
+}
+
+.country-card .card-overlay {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 20px;
+  color: white;
+  background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+}
+
+.country-card h3 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.country-card p {
+  margin: 5px 0 0;
+  font-size: 14px;
+}
+.main-header {
+  background: linear-gradient(90deg, #1e3c72, #2a5298);
+  color: white;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.main-header nav {
+  display: flex;
+  gap: 20px;
+  direction: rtl;
+}
+
+.main-header nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: background 0.3s;
+}
+
+.main-header nav a:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+/* صور الخلفية لكل بلد */
+.syria::before {
+  background-image: url('images/syria.jpg');
+}
+.jordan::before {
+  background-image: url('images/jordan.jpg');
+}
+.palestine::before {
+  background-image: url('images/palestine.jpg');
+}
+.lebanon::before {
+  background-image: url('images/lebanon.jpg');
+}
+
+
+.main-footer {
+  text-align: center;
+  padding: 20px;
+  background: #1e3c72;
+  color: white;
+}
+/* ======= صناديق المناطق ======= */
+.regions {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.region-card {
+  position: relative;
+  height: 260px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.region-card:hover {
+  transform: translateY(-10px);
+  filter: brightness(1.05);
+}
+
+.region-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.7);
+}
+
+.region-overlay {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 20px;
+  color: white;
+  background: linear-gradient(to top, rgba(0,0,0,0.75), transparent);
+}
+
+.region-overlay h3 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.region-overlay p {
+  margin: 5px 0 10px;
+  font-size: 14px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 18px;
+  background: #1e3c72;
+  color: white;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* صور خلفية لكل منطقة */
+.damascus::before {
+  background-image: url('..//تدريب/سوريا.jpg');
+}
+.aleppo::before {
+  background-image: url('..//تدريب/الاردن.webp');
+}
+.palmyra::before {
+  background-image: url('..//تدريب/فلسطين.jpeg');
+}
+.coast::before {
+  background-image: url('..//تدريب/لبنان.jpg');
+}
+
+/* تجاوب الشاشة */
+@media (max-width: 900px) {
+  .regions {
+    grid-template-columns: 1fr;
+  }
+}
